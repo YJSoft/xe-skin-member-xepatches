@@ -1,0 +1,16 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_modify_member_email_address }
+<include target="./common_header.html" />
+<form ruleset="modifyEmailAddress" action="./" method="post" class="xpm-panel">
+	<input type="hidden" name="module" value="member" />
+	<input type="hidden" name="act" value="procMemberModifyEmailAddress" />
+	<input type="hidden" name="success_return_url" value="{getRequestUriByServerEnviroment()}" />
+	<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+	<p>{$lang->about_modify_member_email_address}</p>
+	<div class="xpm-field">
+		<label for="xpm-email">{$lang->email_address}</label>
+		<input type="email" id="xpm-email" name="email_address" value="" required autocomplete="email" />
+	</div>
+	<input type="submit" value="{$lang->cmd_send_auth_new_emaill_address}" class="xpm-btn xpm-btn--primary xpm-btn--wide" />
+</form>
+<include target="./common_footer.html" />

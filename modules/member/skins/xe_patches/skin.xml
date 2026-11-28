@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">XE Patches</title>
+	<title xml:lang="en">XE Patches</title>
+	<description xml:lang="ko">XE Patches 레이아웃에 맞춘 반응형 회원 스킨. 모바일 스킨(m.skins/xe_patches)은 이 파일들을 그대로 불러옵니다. 회원 기본 스킨(default)의 구조와 필터를 따릅니다.</description>
+	<description xml:lang="en">Responsive member skin for the XE Patches layout. The mobile skin (m.skins/xe_patches) includes these files.</description>
+	<version>1.0.0</version>
+	<date>2026-11-28</date>
+	<author email_address="" link="https://github.com/YJSoft/xe-skin-member-xepatches">
+		<name xml:lang="ko">XE Patches</name>
+		<name xml:lang="en">XE Patches</name>
+	</author>
+	<license link="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</license>
+</skin>

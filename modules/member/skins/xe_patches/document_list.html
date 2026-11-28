@@ -1,0 +1,19 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_view_own_document }
+<include target="./common_header.html" />
+<table class="xpm-list" cond="$document_list">
+	<caption>{number_format((int)$total_count)}개, {number_format((int)$page)}/{number_format((int)$total_page)}쪽</caption>
+	<thead><tr><th scope="col">{$lang->no}</th><th scope="col">{$lang->title}</th><th scope="col">{$lang->date}</th><th scope="col">{$lang->readed_count}</th><th scope="col">{$lang->voted_count}</th></tr></thead>
+	<tbody>
+		<tr loop="$document_list => $no, $oDocument">
+			<td class="c-num">{$no}</td>
+			<td class="c-title"><a href="{getUrl('', 'document_srl', $oDocument->document_srl)}">{$oDocument->getTitleText()}</a> <span class="xpm-hint" cond="$oDocument->getCommentCount()">댓글 {$oDocument->getCommentCount()}</span></td>
+			<td class="c-num">{$oDocument->getRegdate('Y.m.d')}</td>
+			<td class="c-num">{number_format((int)$oDocument->get('readed_count'))}</td>
+			<td class="c-num">{(int)$oDocument->get('voted_count')}</td>
+		</tr>
+	</tbody>
+</table>
+<p class="xpm-empty" cond="!$document_list">아직 쓴 글이 없습니다.</p>
+<include target="./_pages.html" />
+<include target="./common_footer.html" />

@@ -1,0 +1,13 @@
+<config autoescape="on" />
+<!--// jQuery UI datepicker for the birthday field, as the default skin wires it -->
+<script>
+(function ($) {
+	$(function () {
+		if (!$.fn.datepicker) return;
+		var option = { changeMonth: true, changeYear: true, gotoCurrent: false, yearRange: '-100:+10', dateFormat: 'yy-mm-dd', onSelect: function () { $(this).prev('input[type="hidden"]').val(this.value.replace(/-/g, '')); } };
+		$.extend(option, $.datepicker.regional['{$lang_type}']);
+		$('.xpm .inputDate').datepicker(option);
+		$('.xpm .dateRemover').click(function () { $(this).prevAll('input').val(''); return false; });
+	});
+})(jQuery);
+</script>

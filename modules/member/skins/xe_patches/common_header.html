@@ -1,0 +1,10 @@
+<config autoescape="on" />
+<load target="css/member.css" />
+<load target="js/member.js" />
+<!--// pages set $xp_pagehead before including this; the XE Patches layout prints it as the page title -->
+<div class="xpm">
+	<nav cond="$is_logged && $logged_info->menu_list && (!$member_srl || $member_srl == $logged_info->member_srl)" aria-label="내 계정">
+		<ul class="xpm-tabs">
+			<li loop="$logged_info->menu_list => $key, $val"><a href="{getUrl('', 'act', $key, 'mid', $mid, 'vid', $vid)}" aria-current="page"|cond="$key == $act">{Context::getLang($val)}</a></li>
+		</ul>
+	</nav>

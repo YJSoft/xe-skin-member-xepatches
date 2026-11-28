@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">XE Patches (모바일)</title>
+	<title xml:lang="en">XE Patches (mobile)</title>
+	<description xml:lang="ko">반응형 PC 스킨(skins/xe_patches)을 그대로 불러옵니다. 화면 구성을 바꾸려면 PC 스킨을 고치세요.</description>
+	<description xml:lang="en">Includes the responsive desktop skin (skins/xe_patches). Edit that skin to change either view.</description>
+	<version>1.0.0</version>
+	<date>2026-11-28</date>
+	<author email_address="" link="https://github.com/YJSoft/xe-skin-member-xepatches">
+		<name xml:lang="ko">XE Patches</name>
+		<name xml:lang="en">XE Patches</name>
+	</author>
+	<license link="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</license>
+</skin>

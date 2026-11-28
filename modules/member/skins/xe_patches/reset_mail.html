@@ -1,0 +1,31 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_resend_auth_mail }
+<include target="./common_header.html" />
+<section class="xpm-section">
+	<p>{sprintf($lang->about_reset_auth_mail, $memberInfo->email_address)}</p>
+	<form action="./" method="post" class="xpm-inline">
+		<input type="hidden" name="module" value="member" />
+		<input type="hidden" name="act" value="procMemberResendAuthMail" />
+		<input type="hidden" name="email_address" value="{$memberInfo->email_address}" />
+		<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+		<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberResendAuthMail'])" data-xe-captcha-action="procMemberResendAuthMail"></div>
+		<label class="xpm-sr" for="xpm-reset-cur">{$lang->email_address}</label>
+		<input type="text" id="xpm-reset-cur" readonly value="{$memberInfo->email_address}" />
+		<input type="submit" value="{$lang->cmd_resend_auth_mail}" class="xpm-btn xpm-btn--primary" />
+	</form>
+</section>
+<section class="xpm-section">
+	<form ruleset="resetAuthMail" action="./" method="post" class="xpm-form">
+		<input type="hidden" name="module" value="member" />
+		<input type="hidden" name="act" value="procMemberResetAuthMail" />
+		<div class="xpm-field">
+			<label for="xpm-reset-new">{$lang->cmd_modify_new_auth_email_address}</label>
+			<div class="xpm-inline">
+				<input type="email" id="xpm-reset-new" name="email_address" value="" required autocomplete="email" />
+				<input type="submit" value="{$lang->cmd_send_auth_new_emaill_address}" class="xpm-btn" />
+			</div>
+			<small>{$lang->about_reset_auth_mail_submit}</small>
+		</div>
+	</form>
+</section>
+<include target="./common_footer.html" />

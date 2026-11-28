@@ -1,0 +1,69 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_find_member_account }
+<include target="./common_header.html" />
+<load target="filter/find_member_account.xml" />
+<section class="xpm-section" aria-labelledby="xpm-find-1">
+	<h2 class="xpm-section__title" id="xpm-find-1">{$lang->cmd_find_member_account_with_email}</h2>
+	<p>{$lang->about_find_member_account}</p>
+	<form action="{getUrl('', 'act', 'procMemberFindAccount')}" method="post" ruleset="findAccount" class="xpm-inline">
+		<input type="hidden" name="mid" value="{$mid}" />
+		<input type="hidden" name="act" value="procMemberFindAccount" />
+		<input type="hidden" name="document_srl" value="{$document_srl}" />
+		<input type="hidden" name="page" value="{$page}" />
+		<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+		<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberFindAccount'])" data-xe-captcha-action="procMemberFindAccount"></div>
+		<label class="xpm-sr" for="xpm-find-email">{$lang->email_address}</label>
+		<input type="email" name="email_address" id="xpm-find-email" required autocomplete="email" placeholder="{$lang->email_address}" />
+		<input type="submit" class="xpm-btn xpm-btn--primary" value="{$lang->cmd_find_member_account}" />
+	</form>
+</section>
+<section class="xpm-section" cond="count($lang->find_account_question_items) > 1" aria-labelledby="xpm-find-2">
+	<h2 class="xpm-section__title" id="xpm-find-2">{$lang->cmd_find_member_account_with_email_question}</h2>
+	<p>{$lang->about_find_account_question}</p>
+	<form action="{getUrl('', 'act', 'procMemberFindAccountByQuestion')}" method="post" ruleset="@find_member_account_by_question" class="xpm-form">
+		<input type="hidden" name="module" value="member" />
+		<input type="hidden" name="mid" value="{$mid}" />
+		<input type="hidden" name="document_srl" value="{$document_srl}" />
+		<input type="hidden" name="act" value="procMemberFindAccountByQuestion" />
+		<input type="hidden" name="success_return_url" value="{getUrl('', 'act', 'dispMemberGetTempPassword')}" />
+		<input type="hidden" name="page" value="{$page}" />
+		<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+		<div class="xpm-field" cond="$identifier == 'user_id'">
+			<label for="xpm-q-id">{$lang->user_id}</label>
+			<input type="text" name="user_id" id="xpm-q-id" required autocomplete="username" />
+		</div>
+		<div class="xpm-field">
+			<label for="xpm-q-email">{$lang->email_address}</label>
+			<input type="email" name="email_address" id="xpm-q-email" required autocomplete="email" />
+		</div>
+		<div class="xpm-field">
+			<label for="xpm-q-question">{$lang->find_account_question}</label>
+			<select name="find_account_question" id="xpm-q-question">
+				<!--@for($i = 1, $c = count($lang->find_account_question_items); $i <= $c; $i++)-->
+				<option value="{$i}">{$lang->find_account_question_items[$i]}</option>
+				<!--@end-->
+			</select>
+		</div>
+		<div class="xpm-field">
+			<label for="xpm-q-answer">{$lang->find_account_answer}</label>
+			<input type="text" name="find_account_answer" id="xpm-q-answer" required />
+		</div>
+		<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberFindAccountByQuestion'])" data-xe-captcha-action="procMemberFindAccountByQuestion"></div>
+		<div><input type="submit" class="xpm-btn xpm-btn--primary" value="{$lang->cmd_get_temp_password}" /></div>
+	</form>
+</section>
+<section class="xpm-section" aria-labelledby="xpm-find-3">
+	<h2 class="xpm-section__title" id="xpm-find-3">{$lang->cmd_resend_auth_mail}</h2>
+	<p>{$lang->about_resend_auth_mail}</p>
+	<form ruleset="resendAuthMail" action="{getUrl('', 'act', 'procMemberResendAuthMail')}" method="post" class="xpm-inline">
+		<input type="hidden" name="module" value="member" />
+		<input type="hidden" name="act" value="procMemberResendAuthMail" />
+		<input type="hidden" name="success_return_url" value="{getUrl('act', $act)}" />
+		<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+		<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberResendAuthMail'])" data-xe-captcha-action="procMemberResendAuthMail"></div>
+		<label class="xpm-sr" for="xpm-resend-email">{$lang->email_address}</label>
+		<input type="email" id="xpm-resend-email" name="email_address" value="" required autocomplete="email" placeholder="{$lang->email_address}" />
+		<input type="submit" value="{$lang->cmd_resend_auth_mail}" class="xpm-btn" />
+	</form>
+</section>
+<include target="./common_footer.html" />

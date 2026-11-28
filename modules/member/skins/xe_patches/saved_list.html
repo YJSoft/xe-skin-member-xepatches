@@ -1,0 +1,22 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_view_saved_document }
+<include target="./common_header.html" />
+<table class="xpm-list" cond="$document_list">
+	<caption>{number_format((int)$total_count)}개, {number_format((int)$page)}/{number_format((int)$total_page)}쪽</caption>
+	<thead><tr><th scope="col">{$lang->title}</th><th scope="col">{$lang->date}</th><th scope="col"><span class="xpm-sr">{$lang->cmd_delete}</span></th></tr></thead>
+	<tbody>
+		<tr loop="$document_list => $no, $val">
+			<td class="c-title">
+				<details>
+					<summary>{$val->getTitle()|noescape}</summary>
+					<div class="xpm-saved">{$val->getContent(false)|noescape}</div>
+				</details>
+			</td>
+			<td class="c-num">{$val->getRegdate('Y.m.d')}</td>
+			<td class="c-num"><button type="button" class="xpm-link" onclick="doDeleteSavedDocument('{$val->document_srl}', '{$lang->confirm_delete}');">{$lang->cmd_delete}</button></td>
+		</tr>
+	</tbody>
+</table>
+<p class="xpm-empty" cond="!$document_list">임시 저장한 글이 없습니다.</p>
+<include target="./_pages.html" />
+<include target="./common_footer.html" />

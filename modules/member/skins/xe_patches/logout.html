@@ -1,0 +1,10 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_logout }
+<include target="./common_header.html" />
+<import target="filter/logout.xml" />
+<form action="./" method="get" onsubmit="return procFilter(this, logout)" class="xpm-panel">
+	<input type="hidden" name="mid" value="{$mid}" />
+	<p>{$lang->confirm_logout}</p>
+	<input type="submit" value="{$lang->cmd_logout}" class="xpm-btn xpm-btn--primary xpm-btn--wide" />
+</form>
+<include target="./common_footer.html" />

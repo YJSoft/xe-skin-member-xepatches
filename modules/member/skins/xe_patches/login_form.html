@@ -1,0 +1,36 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_login }
+<include target="./common_header.html" />
+<load target="filter/openid_login.xml" />
+<form ruleset="@login" action="{getUrl('', 'act', 'procMemberLogin')}" method="post" id="fo_member_login" class="xpm-panel">
+	<input type="hidden" name="success_return_url" value="{$referer_url}" />
+	<input type="hidden" name="act" value="procMemberLogin" />
+	<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+	<h2 class="xpm-panel__title">계정으로 들어가기</h2>
+	<div class="xpm-field">
+		<label for="xpm-uid" cond="$identifier == 'user_id'">{$lang->user_id}</label>
+		<label for="xpm-uid" cond="$identifier != 'user_id'">{$lang->email_address}</label>
+		<input type="text"|cond="$identifier == 'user_id'" type="email"|cond="$identifier != 'user_id'" name="user_id" id="xpm-uid" required autocomplete="username" autofocus />
+	</div>
+	<div class="xpm-field">
+		<label for="xpm-upw">{$lang->password}</label>
+		<input type="password" name="password" id="xpm-upw" required autocomplete="current-password" />
+	</div>
+	<div>
+		<label class="xpm-check"><input type="checkbox" name="keep_signed" id="xpm-keep" value="Y" aria-controls="xpm-keep-warn" /> {$lang->keep_signed}</label>
+		<p class="xpm-warn" id="xpm-keep-warn" hidden>{$lang->about_keep_warning}</p>
+	</div>
+	<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberLogin'])" data-xe-captcha-action="procMemberLogin"></div>
+	<input type="submit" value="{$lang->cmd_login}" class="xpm-btn xpm-btn--primary xpm-btn--wide" />
+	<div class="xpm-panel__foot">
+		<a class="xpm-link" href="{getUrl('act', 'dispMemberFindAccount')}">{$lang->cmd_find_member_account}</a>
+		<a class="xpm-link" href="{getUrl('act', 'dispMemberSignUpForm')}">{$lang->cmd_signup}</a>
+	</div>
+</form>
+<script>
+(function () {
+	var box = document.getElementById('xpm-keep'), warn = document.getElementById('xpm-keep-warn');
+	if (box && warn) box.addEventListener('change', function () { warn.hidden = !box.checked; });
+})();
+</script>
+<include target="./common_footer.html" />

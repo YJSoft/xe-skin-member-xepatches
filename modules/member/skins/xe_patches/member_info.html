@@ -1,0 +1,29 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->member_info }
+<include target="./common_header.html" />
+<dl class="xpm-info">
+	<div loop="$displayDatas => $item">
+		<dt>{$item->title}</dt>
+		<dd cond="$item->value">{$item->value|noescape}</dd>
+		<dd cond="!$item->value" class="is-empty">비어 있음</dd>
+	</div>
+	<div>
+		<dt>{$lang->member_group}</dt>
+		<dd>{implode(', ', $memberInfo['group_list'])}</dd>
+	</div>
+	<div>
+		<dt>{$lang->signup_date}</dt>
+		<dd>{zdate($memberInfo['regdate'], 'Y.m.d')}</dd>
+	</div>
+	<div cond="$memberInfo['member_srl'] == $logged_info->member_srl || $logged_info->is_admin == 'Y'">
+		<dt>{$lang->last_login}</dt>
+		<dd>{zdate($memberInfo['last_login'], 'Y.m.d H:i')}</dd>
+	</div>
+</dl>
+<div class="xpm-submit" cond="$memberInfo['member_srl'] == $logged_info->member_srl">
+	<a href="{getUrl('act', 'dispMemberLeave', 'member_srl', '')}" class="xpm-link">{$lang->cmd_leave}</a>
+	<a cond="$member_config->identifier == 'email_address'" href="{getUrl('act', 'dispMemberModifyEmailAddress')}" class="xpm-btn">{$lang->cmd_modify_member_email_address}</a>
+	<a href="{getUrl('act', 'dispMemberModifyPassword', 'member_srl', '')}" class="xpm-btn">{$lang->cmd_modify_member_password}</a>
+	<a href="{getUrl('act', 'dispMemberModifyInfo', 'member_srl', '')}" class="xpm-btn xpm-btn--primary">{$lang->cmd_modify_member_info}</a>
+</div>
+<include target="./common_footer.html" />

@@ -1,0 +1,19 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_view_scrapped_document }
+<include target="./common_header.html" />
+<table class="xpm-list" cond="$document_list">
+	<caption>{number_format((int)$total_count)}개, {number_format((int)$page)}/{number_format((int)$total_page)}쪽</caption>
+	<thead><tr><th scope="col">{$lang->no}</th><th scope="col">{$lang->title}</th><th scope="col">{$lang->writer}</th><th scope="col">{$lang->date}</th><th scope="col"><span class="xpm-sr">{$lang->cmd_delete}</span></th></tr></thead>
+	<tbody>
+		<tr loop="$document_list => $no, $val">
+			<td class="c-num">{$no}</td>
+			<td class="c-title"><a href="{getUrl('', 'document_srl', $val->document_srl)}">{$val->title}</a></td>
+			<td><a href="#popup_menu_area" class="member_{$val->target_member_srl}" onclick="return false">{$val->nick_name}</a></td>
+			<td class="c-num">{zdate($val->regdate, 'Y.m.d')}</td>
+			<td class="c-num"><button type="button" class="xpm-link" onclick="doDeleteScrap({$val->document_srl});">{$lang->cmd_delete}</button></td>
+		</tr>
+	</tbody>
+</table>
+<p class="xpm-empty" cond="!$document_list">스크랩한 글이 없습니다.</p>
+<include target="./_pages.html" />
+<include target="./common_footer.html" />

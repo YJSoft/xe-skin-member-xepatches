@@ -1,0 +1,57 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_signup }
+<load target="../../tpl/js/signup_check.js" />
+<!--%load_js_plugin("ui")-->
+<!--%load_js_plugin("ui.datepicker")-->
+<include target="./common_header.html" />
+<form ruleset="@insertMember" id="fo_insert_member" action="./" method="post" enctype="multipart/form-data" class="xpm-form">
+	<input type="hidden" name="act" value="procMemberInsert" />
+	<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+	<input type="hidden" name="success_return_url" value="{getUrl('act', 'dispMemberInfo')}" />
+	<div class="xpm-agree" cond="$member_config->agreement">
+		<div class="xpm-agree__text" tabindex="0" role="region" aria-label="이용 약관">{$member_config->agreement|noescape}</div>
+		<label class="xpm-check"><input type="checkbox" name="accept_agreement" value="Y" id="accept_agree" required /> {$lang->about_accept_agreement}</label>
+	</div>
+	<p class="xpm-hint"><span class="xpm-req">*</span> 표시한 칸은 꼭 채워야 합니다.</p>
+	<div class="xpm-rows">
+		<div class="xpm-row">
+			<label class="xpm-row__label" for="{$identifierForm->name}">{$identifierForm->title} <span class="xpm-req">*</span></label>
+			<div class="xpm-row__field"><input type="text"|cond="$identifierForm->name != 'email_address'" type="email"|cond="$identifierForm->name == 'email_address'" name="{$identifierForm->name}" id="{$identifierForm->name}" value="{$identifierForm->value}" required autocomplete="email"|cond="$identifierForm->name == 'email_address'" /></div>
+		</div>
+		<div class="xpm-row">
+			<label class="xpm-row__label" for="password">{$lang->password} <span class="xpm-req">*</span></label>
+			<div class="xpm-row__field">
+				<input type="password" name="password" id="password" value="" required autocomplete="new-password" aria-describedby="xpm-pw-hint" />
+				<small id="xpm-pw-hint">{$lang->about_password_strength[$member_config->password_strength]}</small>
+			</div>
+		</div>
+		<div class="xpm-row">
+			<label class="xpm-row__label" for="password2">{$lang->password3} <span class="xpm-req">*</span></label>
+			<div class="xpm-row__field"><input type="password" name="password2" id="password2" value="" required autocomplete="new-password" /></div>
+		</div>
+		<div class="xpm-row" loop="$formTags => $formTag" cond="$formTag->name != 'signature'">
+			<include target="./_label.html" />
+			<div class="xpm-row__field"><div>{$formTag->inputTag|noescape}</div></div>
+		</div>
+		<div class="xpm-row" role="radiogroup" aria-labelledby="xpm-mailing">
+			<span class="xpm-row__label" id="xpm-mailing">{$lang->allow_mailing}</span>
+			<div class="xpm-row__field"><div>
+				<label class="xpm-check"><input type="radio" name="allow_mailing" value="Y" checked="checked"|cond="$member_info->allow_mailing == 'Y'" /> {$lang->cmd_yes}</label>
+				<label class="xpm-check"><input type="radio" name="allow_mailing" value="N" checked="checked"|cond="$member_info->allow_mailing != 'Y'" /> {$lang->cmd_no}</label>
+			</div></div>
+		</div>
+		<div class="xpm-row" role="radiogroup" aria-labelledby="xpm-message">
+			<span class="xpm-row__label" id="xpm-message">{$lang->allow_message}</span>
+			<div class="xpm-row__field"><div>
+				<label class="xpm-check" loop="$lang->allow_message_type => $key, $val"><input type="radio" name="allow_message" value="{$key}" checked="checked"|cond="$member_info->allow_message == $key || (!$member_info && $key == 'Y')" /> {$val}</label>
+			</div></div>
+		</div>
+	</div>
+	<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberInsert'])" data-xe-captcha-action="procMemberInsert"></div>
+	<div class="xpm-submit">
+		<a href="{getUrl('act', '', 'member_srl', '')}" class="xpm-btn">{$lang->cmd_cancel}</a>
+		<input type="submit" value="{$lang->cmd_registration}" class="xpm-btn xpm-btn--primary" />
+	</div>
+</form>
+<include target="./_date.html" />
+<include target="./common_footer.html" />

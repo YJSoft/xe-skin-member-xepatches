@@ -1,0 +1,5 @@
+<config autoescape="on" />
+<!--// XE prefixes required extra fields with <em style="color:red">*</em> (member.admin.view.php); show the same marker as the skin's own fields instead -->
+{@ $xpm_req = strpos($formTag->title, '</em>') !== false }
+{@ $xpm_title = trim(preg_replace('/^\s*\*\s*/', '', strip_tags($formTag->title))) }
+<label class="xpm-row__label" for="{$formTag->name}">{$xpm_title} <span class="xpm-req" cond="$xpm_req">*</span></label>

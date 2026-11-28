@@ -1,0 +1,26 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->msg_leave_member }
+<include target="./common_header.html" />
+<form ruleset="leaveMember" id="fo_insert_member" action="./" method="post" class="xpm-panel">
+	<input type="hidden" name="module" value="member" />
+	<input type="hidden" name="act" value="procMemberLeave" />
+	<input type="hidden" name="mid" value="{$mid}" />
+	<input type="hidden" name="document_srl" value="{$document_srl}" />
+	<input type="hidden" name="page" value="{$page}" />
+	<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+	<h2 class="xpm-panel__title">계정을 지웁니다</h2>
+	<p>탈퇴하면 이 계정으로 다시 들어올 수 없습니다.</p>
+	<div class="xpm-field">
+		<label for="xpm-leave-id">{Context::getLang($identifier)}</label>
+		<input type="text" id="xpm-leave-id" value="{$formValue}" readonly autocomplete="username" />
+	</div>
+	<div class="xpm-field">
+		<label for="xpm-leave-pw">{$lang->password}</label>
+		<input type="password" name="password" id="xpm-leave-pw" required autocomplete="current-password" />
+	</div>
+	<div class="xpm-submit">
+		<a href="{getUrl('act', 'dispMemberInfo')}" class="xpm-btn">{$lang->cmd_cancel}</a>
+		<input type="submit" value="{$lang->cmd_leave}" class="xpm-btn xpm-btn--danger" />
+	</div>
+</form>
+<include target="./common_footer.html" />

@@ -1,0 +1,16 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_resend_auth_mail }
+<include target="./common_header.html" />
+<form ruleset="resendAuthMail" action="./" method="post" class="xpm-panel">
+	<input type="hidden" name="module" value="member" />
+	<input type="hidden" name="act" value="procMemberResendAuthMail" />
+	<input type="hidden" name="xe_validator_id" value="modules/member/skins" />
+	<p>{$lang->about_resend_auth_mail}</p>
+	<div class="xpm-field">
+		<label for="xpm-resend">{$lang->email_address}</label>
+		<input type="email" id="xpm-resend" name="email_address" value="" required autocomplete="email" />
+	</div>
+	<div class="xp-captcha" cond="isset($spamfilter_captcha_actions['procMemberResendAuthMail'])" data-xe-captcha-action="procMemberResendAuthMail"></div>
+	<input type="submit" value="{$lang->cmd_resend_auth_mail}" class="xpm-btn xpm-btn--primary xpm-btn--wide" />
+</form>
+<include target="./common_footer.html" />
